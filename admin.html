@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>优品SPM备战班 ADMIN系统</title>
+    <meta name="theme-color" content="#172033" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <img class="brand-logo" src="./assets/logo.png" alt="You Pin Education" />
+        <div>
+          <strong>优品SPM备战班</strong>
+          <span>ADMIN系统</span>
+        </div>
+      </div>
+      <nav class="nav" aria-label="系统功能">
+        <button class="nav-item active" data-view="dashboard">总览</button>
+        <button class="nav-item" data-view="teachers">注册老师</button>
+        <button class="nav-item" data-view="classes">注册开班</button>
+        <button class="nav-item" data-view="students">注册学生</button>
+        <button class="nav-item" data-view="profiles">学生资料</button>
+        <button class="nav-item" data-view="payments">付款</button>
+        <button class="nav-item" data-view="paymentStatus">付款情况</button>
+        <button class="nav-item" data-view="attendance">查看点名</button>
+      </nav>
+    </aside>
+
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">ADMIN CONTROL</p>
+          <h1 id="viewTitle">总览</h1>
+        </div>
+      </header>
+
+      <section class="view active" id="dashboard">
+        <div class="stats-grid">
+          <article class="stat">
+            <span>老师</span>
+            <strong id="statTeachers">0</strong>
+          </article>
+          <article class="stat">
+            <span>班级</span>
+            <strong id="statClasses">0</strong>
+          </article>
+          <article class="stat">
+            <span>总人数</span>
+            <strong id="statStudents">0</strong>
+          </article>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <h2>今天需要留意</h2>
+            <span id="todayLabel"></span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>日期 / 星期</th>
+                  <th>老师</th>
+                  <th>科目</th>
+                  <th>时间</th>
+                  <th>学生人数</th>
+                </tr>
+              </thead>
+              <tbody id="todayClasses"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="teachers">
+        <div class="layout-two">
+          <form class="panel form-panel" id="teacherForm">
+            <div class="panel-head">
+              <h2>注册老师</h2>
+            </div>
+            <label>老师名字
+              <input name="name" autocomplete="name" required placeholder="例如：陈老师" />
+            </label>
+            <label>IC
+              <input name="ic" required placeholder="例如：900101-10-1234" />
+            </label>
+            <button class="primary-button" type="submit">保存老师</button>
+          </form>
+          <div class="panel">
+            <div class="panel-head">
+              <h2>老师名单</h2>
+            </div>
+            <div class="list" id="teacherList"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="classes">
+        <div class="layout-two">
+          <form class="panel form-panel" id="classForm">
+            <div class="panel-head">
+              <h2>注册开班</h2>
+            </div>
+            <label>日期
+              <input name="date" type="date" required />
+            </label>
+            <label>星期几
+              <select name="day" required>
+                <option value="">选择星期</option>
+                <option>星期一</option>
+                <option>星期二</option>
+                <option>星期三</option>
+                <option>星期四</option>
+                <option>星期五</option>
+                <option>星期六</option>
+                <option>星期日</option>
+              </select>
+            </label>
+            <label>时间
+              <input name="time" required placeholder="例如：7:30PM - 9:30PM" />
+            </label>
+            <label>老师
+              <select name="teacherId" id="classTeacherSelect" required></select>
+            </label>
+            <label>科目
+              <input name="subject" required placeholder="例如：数学 / Sejarah" />
+            </label>
+            <button class="primary-button" type="submit">保存班级</button>
+          </form>
+          <div class="panel">
+            <div class="panel-head">
+              <h2>已开班级</h2>
+            </div>
+            <div class="list" id="classList"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="students">
+        <form class="panel form-panel wide" id="studentForm">
+          <div class="panel-head">
+            <h2>注册学生</h2>
+          </div>
+          <div class="form-grid">
+            <label>学生华文名字
+              <input name="chineseName" required placeholder="例如：李小明" />
+            </label>
+            <label>英文名字
+              <input name="englishName" required placeholder="例如：Lee Xiao Ming" />
+            </label>
+            <label>IC
+              <input name="ic" required placeholder="例如：080101-10-1234" />
+            </label>
+            <label>补习科目 / 时间段
+              <select name="classId" id="studentClassSelect" required></select>
+            </label>
+            <label>补习费 RM
+              <input name="tuitionFee" type="number" min="0" step="0.01" value="0" required />
+            </label>
+            <label>交通费 RM
+              <input name="transportFee" type="number" min="0" step="0.01" value="0" required />
+            </label>
+            <label>津贴费 RM（一定扣除）
+              <input name="allowanceFee" type="number" min="0" step="0.01" value="0" required />
+            </label>
+            <label>其他费类型
+              <select name="otherType">
+                <option value="add">加</option>
+                <option value="minus">减</option>
+              </select>
+            </label>
+            <label>其他费 RM
+              <input name="otherFee" type="number" min="0" step="0.01" value="0" required />
+            </label>
+          </div>
+          <div class="fee-preview">
+            <span>总数</span>
+            <strong id="studentTotalPreview">RM0.00</strong>
+          </div>
+          <button class="primary-button" type="submit">保存学生</button>
+        </form>
+      </section>
+
+      <section class="view" id="profiles">
+        <div class="panel">
+          <div class="panel-head search-head">
+            <h2>学生资料</h2>
+            <input id="studentSearch" placeholder="打学生名字 / IC 搜索" />
+          </div>
+          <div class="student-profile-grid" id="studentProfiles"></div>
+        </div>
+      </section>
+
+      <section class="view" id="payments">
+        <div class="layout-two">
+          <form class="panel form-panel" id="paymentForm">
+            <div class="panel-head">
+              <h2>付款</h2>
+            </div>
+            <label>学生名字
+              <input id="paymentStudentSearch" autocomplete="off" placeholder="输入学生华文名 / 英文名 / IC" />
+            </label>
+            <div class="student-match-list" id="paymentStudentMatches"></div>
+            <div class="payment-summary" id="paymentSummary"></div>
+            <div class="payment-fields" id="paymentFields" hidden>
+              <label>付款方式
+                <select name="method" required>
+                  <option>现金付款</option>
+                  <option>银行付款</option>
+                  <option>电子付款</option>
+                </select>
+              </label>
+              <div class="fee-options">
+                <span>费用</span>
+                <div id="paymentFeeItems"></div>
+              </div>
+              <label>付款数额 RM
+                <input name="amount" type="number" min="0.01" step="0.01" required />
+              </label>
+              <label>付款证明
+                <input name="proof" placeholder="收据号 / 银行参考号 / Touch'n Go ID" />
+              </label>
+              <button class="primary-button" type="submit">记录付款</button>
+            </div>
+          </form>
+          <div class="panel">
+            <div class="panel-head">
+              <h2>付款记录</h2>
+            </div>
+            <div class="list" id="paymentList"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="paymentStatus">
+        <div class="stats-grid payment-stats">
+          <article class="stat alert">
+            <span>欠费人数</span>
+            <strong id="statDueStudents">0</strong>
+          </article>
+          <article class="stat">
+            <span>已还清人数</span>
+            <strong id="statPaidStudents">0</strong>
+          </article>
+        </div>
+        <div class="layout-two payment-status-layout">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>还欠学费</h2>
+            </div>
+            <div class="list" id="dueStudentList"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <h2>已经还全款</h2>
+            </div>
+            <div class="list" id="paidStudentList"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="attendance">
+        <div class="panel">
+          <div class="panel-head filters">
+            <h2>查看点名</h2>
+            <select id="attendanceTeacherFilter"></select>
+            <select id="attendanceClassFilter"></select>
+          </div>
+          <div class="attendance-summary" id="attendanceSummary"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>学生</th>
+                  <th>老师</th>
+                  <th>班级</th>
+                  <th>出席</th>
+                  <th>缺席</th>
+                  <th>出席率</th>
+                </tr>
+              </thead>
+              <tbody id="attendanceTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>

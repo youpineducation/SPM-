@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SPM 备战班｜老师点名系统</title>
+    <meta name="theme-color" content="#172033" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="teacher-app">
+    <main class="teacher-shell">
+      <section class="login-screen" id="loginScreen">
+        <form class="panel login-panel" id="loginForm">
+          <img class="brand-logo" src="assets/logo.png" alt="优品SPM备战班" />
+          <div>
+            <p class="eyebrow">TEACHER ATTENDANCE</p>
+            <h1>SPM 备战班</h1>
+            <p class="login-copy">老师点名系统</p>
+          </div>
+          <label>老师 IC
+            <input name="ic" autocomplete="username" required placeholder="输入后台注册的老师 IC" />
+          </label>
+          <button class="primary-button" type="submit">登入点名系统</button>
+          <p class="muted-note">老师资料需要先在后台 ADMIN 系统注册。</p>
+        </form>
+      </section>
+
+      <section class="app-screen" id="appScreen" hidden>
+        <header class="teacher-topbar">
+          <div>
+            <p class="eyebrow">SPM 备战班</p>
+            <h1>老师点名系统</h1>
+            <p id="teacherWelcome" class="muted-note"></p>
+          </div>
+          <button class="ghost-button" type="button" id="logoutButton">登出</button>
+        </header>
+
+        <div class="stats-grid teacher-stats">
+          <article class="stat">
+            <span>我的班级</span>
+            <strong id="teacherClassCount">0</strong>
+          </article>
+          <article class="stat">
+            <span>总人数</span>
+            <strong id="teacherStudentCount">0</strong>
+          </article>
+          <article class="stat">
+            <span>今天出席 / 缺席</span>
+            <strong id="todayAttendanceCount">0 / 0</strong>
+          </article>
+        </div>
+
+        <section class="panel">
+          <div class="panel-head teacher-controls">
+            <h2>选择点名日期和班级</h2>
+            <label>日期
+              <input id="attendanceDate" type="date" />
+            </label>
+            <label>班级
+              <select id="classSelect"></select>
+            </label>
+          </div>
+          <div id="classHint" class="hint-bar"></div>
+        </section>
+
+        <section class="teacher-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>班级点名</h2>
+            </div>
+            <div class="table-wrap">
+              <table class="attendance-roll">
+                <thead>
+                  <tr>
+                    <th>学生</th>
+                    <th>IC</th>
+                    <th>状态</th>
+                    <th>操作</th>
+                  </tr>
+                </thead>
+                <tbody id="rollTable"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <aside class="side-stack">
+            <form class="panel form-panel" id="addStudentForm">
+              <div class="panel-head">
+                <h2>添加学生到班级</h2>
+              </div>
+              <label>后台已注册学生
+                <select id="studentAddSelect" required></select>
+              </label>
+              <button class="primary-button" type="submit">添加学生</button>
+              <p class="muted-note">只有后台已经注册的学生会出现在这里。</p>
+            </form>
+
+            <div class="panel">
+              <div class="panel-head">
+                <h2>学生出席记录</h2>
+              </div>
+              <label>查看学生
+                <select id="studentHistorySelect"></select>
+              </label>
+              <div id="studentHistory" class="history-list"></div>
+            </div>
+          </aside>
+        </section>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="teacher.js"></script>
+  </body>
+</html>
